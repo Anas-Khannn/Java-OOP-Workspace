@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.librarymanagementsystem.controller.LibraryController">
+
+    <children>
+
+        <Label layoutX="310" layoutY="20"
+               text="Library Management System"
+               style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+        <!-- Book Details -->
+
+        <Label layoutX="30" layoutY="80" text="Book ID"/>
+        <TextField fx:id="txtBookId"
+                   layoutX="120" layoutY="75"
+                   prefWidth="180"/>
+
+        <Label layoutX="30" layoutY="130" text="Book Name"/>
+        <TextField fx:id="txtBookName"
+                   layoutX="120" layoutY="125"
+                   prefWidth="180"/>
+
+        <Label layoutX="30" layoutY="180" text="Author"/>
+        <TextField fx:id="txtAuthor"
+                   layoutX="120" layoutY="175"
+                   prefWidth="180"/>
+
+        <Label layoutX="30" layoutY="230" text="Quantity"/>
+        <TextField fx:id="txtQuantity"
+                   layoutX="120" layoutY="225"
+                   prefWidth="180"/>
+
+        <!-- CRUD Buttons -->
+
+        <Button text="Add Book"
+                layoutX="30"
+                layoutY="290"
+                prefWidth="120"
+                onAction="#addBook"/>
+
+        <Button text="Update Book"
+                layoutX="170"
+                layoutY="290"
+                prefWidth="120"
+                onAction="#updateBook"/>
+
+        <Button text="Delete Book"
+                layoutX="30"
+                layoutY="340"
+                prefWidth="120"
+                onAction="#deleteBook"/>
+
+        <Button text="Search Book"
+                layoutX="170"
+                layoutY="340"
+                prefWidth="120"
+                onAction="#searchBook"/>
+
+        <Button text="Refresh"
+                layoutX="100"
+                layoutY="390"
+                prefWidth="120"
+                onAction="#loadBooks"/>
+
+        <!-- Table -->
+
+        <TableView fx:id="tableBooks"
+                   layoutX="350"
+                   layoutY="70"
+                   prefHeight="400"
+                   prefWidth="560">
+
+            <columns>
+
+                <TableColumn fx:id="colId"
+                             text="Book ID"
+                             prefWidth="80"/>
+
+                <TableColumn fx:id="colName"
+                             text="Book Name"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colAuthor"
+                             text="Author"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colQuantity"
+                             text="Quantity"
+                             prefWidth="100"/>
+
+            </columns>
+
+        </TableView>
+
+        <!-- Issue Book -->
+
+        <Label layoutX="30"
+               layoutY="470"
+               text="Student Name"/>
+
+        <TextField fx:id="txtStudentName"
+                   layoutX="120"
+                   layoutY="465"
+                   prefWidth="180"/>
+
+        <Label layoutX="30"
+               layoutY="520"
+               text="Issue Date"/>
+
+        <DatePicker fx:id="issueDate"
+                    layoutX="120"
+                    layoutY="515"/>
+
+        <Label layoutX="30"
+               layoutY="570"
+               text="Return Date"/>
+
+        <DatePicker fx:id="returnDate"
+                    layoutX="120"
+                    layoutY="565"/>
+
+        <Button text="Issue Book"
+                layoutX="350"
+                layoutY="520"
+                prefWidth="120"
+                onAction="#issueBook"/>
+
+        <Button text="Return Book"
+                layoutX="500"
+                layoutY="520"
+                prefWidth="120"
+                onAction="#returnBook"/>
+
+        <Label layoutX="700"
+               layoutY="520"
+               text="Available Books :"/>
+
+        <Label fx:id="lblAvailableBooks"
+               layoutX="830"
+               layoutY="520"
+               text="0"
+               style="-fx-font-weight:bold;"/>
+
+    </children>
+
+</AnchorPane>
